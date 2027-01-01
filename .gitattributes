@@ -1,0 +1,3 @@
+# Preserve the original experiment files and the archived checksums.
+* -text
+*.zip binary
