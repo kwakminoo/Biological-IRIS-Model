@@ -1,14 +1,53 @@
 # Biological IRIS
 
-We study how a neural network can retain and update information on a personal computer. Our long-term goal is a local assistant that learns from user feedback.
+Biological IRIS draws on research into how the brain stores and retrieves information. We aim to build a model that runs on a personal computer and learns from user corrections and preferences. Can it complete multi-step tasks such as editing documents and managing files **faster and more accurately while rereading less of the history**?
 
-[한국어](README.md) · [Architecture](docs/architecture.ko.md) · [Experiments](docs/experiments/inventory.md) · [Roadmap](ROADMAP.md)
+[한국어](README.md) · [Hypotheses](docs/hypotheses.ko.md) · [Related work](docs/related-work.ko.md) · [Architecture](docs/architecture.ko.md) · [Experiments](docs/experiments/inventory.md) · [Roadmap](ROADMAP.md)
 
-## Background
+## What we observed on a local PC
 
-While developing the IRIS desktop agent, we saw it repeatedly process the same history after writing a file because it failed to report completion. In a [20-task pilot](docs/research-background.ko.md) on an RTX 5070 Ti (16GB), the agent running GPT-OSS 20B completed 15 tasks and averaged 42.2 seconds per attempt.
+During one test of the IRIS desktop agent, eight attempts to update the task status failed after the file had already been written. The task took 24 model calls and 175.27 seconds.
 
-We can fix retry errors in the app. To reduce repeated context processing, we are separately studying how a recurrent circuit retains two values and selects the one requested.
+We measured model requests and agent tasks separately on the same PC with a Ryzen 7 9700X, an RTX 5070 Ti (16 GB) and about 48 GB of RAM.
+
+| Sample | Observation |
+| --- | --- |
+| [124 Ollama calls](docs/research-background.ko.md) across GPT-OSS 20B, Qwen 3.5 9B and two Gemma 4 variants (12B and 26B) | Mean time to complete a response was 24.75 s. 23 calls (18.5%) took over 30 s. |
+| [20 IRIS tasks](reports/iris-light-tasks.csv) with GPT-OSS 20B | 15 tasks (75%) passed all checks. Six (30%) passed within 30 s. |
+| Mean cost per attempt across those 20 tasks | 42.20 s, 6.75 model calls and about 27,747 input tokens |
+
+Requests and settings varied, and task times included retries. These logs cannot isolate the source of delay or establish how local models perform in general. Our [comparison baseline](docs/evaluation.ko.md) will first address status reporting, retries, caching and context management.
+
+## Why study biological memory?
+
+Suppose you edit document A and then open B. “The file I edited” refers to A, while “the last file I viewed” refers to B. Keeping only the latest event may lose A. Even with both files in memory, an agent can still choose the wrong one.
+
+[A study of human working memory](https://pubmed.ncbi.nlm.nih.gov/24559680/) examined control over what enters memory and which stored information guides behavior. We hypothesize that **separating writing, retention and retrieval will help a model with limited state select the right target**. If the model retains the target and the changes accurately, later steps may need less of the tool history. Our memory tests represent the two documents as two values.
+
+| Hypothesis | Comparison | Expected outcome |
+| --- | --- | --- |
+| H1 · Task state | Full history vs. incremental state updates | Less input processing and lower latency at the same accuracy |
+| H2 · Connectivity | Fly wiring vs. rewiring that preserves each unit’s input and output counts | Fewer training examples to reach the same accuracy |
+| H3 · Memory and selection | Current circuit vs. separate write, retain and read operations | Better retention and accuracy when the query changes |
+| H4 · Selective activation | Full circuit vs. input-dependent subsets | Lower runtime and energy including routing costs |
+| H5 · Personalization | Immediate updates, periodic retraining and their combination | Learn corrections while retaining prior preferences |
+
+[Fixed-size recurrent state](https://arxiv.org/abs/2404.07839) is already used in other models. We compare against a standard GRU to test what the IRIS design adds. V1 currently tests retention and selection on synthetic inputs. Fly wiring and selective execution remain future work.
+
+[Evidence and tests by hypothesis](docs/hypotheses.ko.md) · [Related work and controls](docs/related-work.ko.md)
+
+## Targets
+
+At length 64, V1 scored 39.23% exact match and GRU scored 82.85%. The first V2 target of **at least 65%** would close more than half that gap.
+
+After app integration, we will compare standalone Biological IRIS with the optimized IRIS agent on the same tasks and PC. [H6 requires all four targets](docs/evaluation.ko.md). Speed and energy savings on real tasks remain unmeasured.
+
+| Metric | Target change |
+| --- | ---: |
+| Task success rate | At least +5 percentage points |
+| Mean task time | At least 20% lower |
+| Energy per successful task | At least 20% lower |
+| Peak VRAM and RAM | No increase in either |
 
 ## IRIS Neuron V1
 
@@ -40,19 +79,6 @@ At length 64, **V1 scored 39.23%, last write 53.49%, and GRU 82.85%**. The rule 
 | [04 · GRU](experiments/04-gru-control/) | Additional training and longer test sequences |
 
 [Summary](experiments/04-gru-control/summary.csv) · [Per-seed results](experiments/04-gru-control/runs.csv) · [Reproduction report](reports/reproducibility.md)
-
-## Targets
-
-The interim V2 target is 65% exact match at length 64. This would close over half the gap between V1 and GRU.
-
-After app integration, we plan to compare against an optimized IRIS agent on the same PC. These are [evaluation targets](docs/evaluation.ko.md).
-
-| Metric | Target change |
-| --- | ---: |
-| Task success rate | At least +5 percentage points |
-| Mean task time | At least 20% lower |
-| Energy per successful task | At least 20% lower |
-| Peak VRAM and RAM | No increase in either |
 
 ## Reproduction
 

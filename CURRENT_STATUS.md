@@ -2,6 +2,8 @@
 
 **MK0.5.1 · 2027-01-02** | [변경 이력](CHANGELOG.md) · [로드맵](ROADMAP.md)
 
+[README](README.md)에 일반 IRIS의 지연 사례를 정리하고, [연구 가설](docs/hypotheses.ko.md)에 기억과 선택을 구분한 이유와 각 가설의 비교 조건을 추가했습니다.
+
 ## 완료한 작업
 
 - 뉴런 구조와 연산 예산을 비교하고 작업기억 실험에서 GRU를 대조군으로 사용했습니다. [실험 목록](docs/experiments/inventory.md)
