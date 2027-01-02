@@ -6,6 +6,14 @@
 
 [연구 대화 8편](docs/conversation.ko.md) · [모델 설계와 다음 실험](docs/architecture.ko.md) · [자료 출처](docs/references.md) · [원본 아카이브](archives/)
 
+## MK0.5.1 · 연구 인수와 개발 환경
+
+기존 CPU 결과를 재현하고 별도 CUDA 환경에서 소규모 연산을 확인했다. 기존 IRIS 뉴런은 V1 후보다. 실제 커넥톰의 효과, 장기기억, 지속 학습 및 일반 개인용 컴퓨터에서의 실용성은 검증할 과제다. 다음 단계는 MK0.6 통합 평가 시스템이다.
+
+- [현재 상태](CURRENT_STATUS.md) · [완료 보고](reports/mk0.5.1.md) · [변경 이력](CHANGELOG.md) · [로드맵](ROADMAP.md)
+- [실험 인벤토리](docs/experiments/inventory.md) · [재현 결과와 한계](reports/reproducibility.md) · [연구 설계 결정](docs/decisions/mk0.5.1.md)
+- [환경 설치 및 실행](docs/environment/windows.md) · [새 실험 기록](docs/experiments/metadata.md) · [개발 지침](AGENTS.md)
+
 ## MK0.5 · 더 오래 훈련하면 기억 문제가 해결될까?
 
 [추가 대조 실험](experiments/04-gru-control/)에서 새 시드 8개로 기존 회로와 표준 GRU를 비교했다. 길이 10에서 IRIS 본체를 900단계 학습하면 질의 정답률이 **99.24%**까지 올랐다. 별도 읽기 기능이 꼭 필요하다고 결론 내릴 수 없다. 길이 64에서는 IRIS가 **39.23%**, GRU가 **82.85%**였다. 차이는 8개 시드 모두에서 같은 방향이었다. 긴 입력에서의 정보 보존이 다음 연구 과제다. 파라미터 수는 비슷하지만 실제 연산량과 실행 시간은 통제하지 않았다.
@@ -35,16 +43,16 @@ A와 B에 각각 4비트 값을 기록한 뒤 하나를 물었다. 길이 10의 
 
 ## 재현 방법
 
-최초 실험은 Windows, Python 3.13.7, CPU용 PyTorch 2.14.0, NumPy 2.3.4, pandas 3.0.2, SciPy 1.17.1에서 실행했다. 저장소 루트에서 아래 명령으로 파일을 확인한 뒤 별도 가상환경에서 첫 실험을 실행할 수 있다.
+저장소 루트에서 `python -B verify.py`로 설치 전에도 보관 자료를 검사할 수 있다. 재학습은 [Windows 설치 안내](docs/environment/windows.md)에 따라 원본과 같은 Python 3.13.7, PyTorch 2.14.0+cpu, NumPy 2.3.4, pandas 3.0.2, SciPy 1.17.1 환경을 만든 뒤 실행한다.
 
-```sh
-python verify.py
-python -m pip install -r requirements.txt
-python -B experiments/01-neuron/IRIS_neuron_pilot.py
-python -B experiments/04-gru-control/replay.py
+```powershell
+.venv-cpu/Scripts/python.exe -B verify.py
+.venv-cpu/Scripts/python.exe -B experiments/04-gru-control/replay.py
+.venv-cpu/Scripts/python.exe -B scripts/reproduce.py
+.venv-cpu/Scripts/python.exe -B -m pytest -q
 ```
 
-04의 재현 스크립트는 03의 모듈을 읽어 CPU로 다시 학습하고 원본 144행과 비교한다. 원본 파일을 변경하지 않는다.
+04는 03의 모듈을 읽어 CPU로 다시 학습하고 메모리에서 원본 144행과 비교한다. `scripts/reproduce.py`는 별도 임시 경로에서 01 전체, 02 확인 실험 한 건, 03 전체를 재현한다. pytest는 02의 629건을 재학습 없이 원본 JSON과 CSV의 모든 필드로 대조한다.
 
 02와 03은 해당 폴더를 복사한 뒤 그 안에서 실행한다. 기존 결과 파일을 덮어쓸 수 있다. [02 실행 순서](experiments/02-budget/README.md)와 [03 실행 순서](experiments/03-memory/README.md)를 참고한다. 02의 개별 JSON은 코드가 이미 실행한 항목을 건너뛰는 데 쓰므로 처음부터 재학습할 경우 풀지 않는다.
 

@@ -1,0 +1,3 @@
+-r ../requirements.txt
+-c windows-py313.txt
+pytest==9.0.3
