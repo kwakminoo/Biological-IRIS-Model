@@ -1,5 +1,11 @@
 # 변경 이력
 
+## 실험 04 추가 분석 · 2027-01-02
+
+- [마지막 기록 규칙](scripts/last_write.py)을 추가하고 시드와 입력 길이별로 [정답 수 24행](reports/last-write.csv)을 기록했습니다. 원본 실험과 체크섬은 유지했습니다.
+- [비교 보고서](reports/last-write.ko.md)에서 최신 값과 이전 값을 묻는 경우를 나눴습니다. 한국어·영어 README와 그래프에 결과를 반영했습니다.
+- [모델 구조](docs/architecture.ko.md)에 V1과 GRU의 갱신 방식, 생물학적 설계의 범위와 비교 조건을 추가했습니다.
+
 ## README와 연구 문서 정리 · 2027-01-02
 
 - [한국어](README.md)와 [영어](README.en.md) README의 첫 부분에 V1 회로와 작업기억 실험을 배치했습니다.

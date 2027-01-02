@@ -1,45 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="359" viewBox="0 0 880 359" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="443" viewBox="0 0 880 443" role="img" aria-labelledby="title desc">
   <title id="title">Sequence length and exact match</title>
-  <desc id="desc">Mean exact match rate and sample standard deviation in percentage points across 8 paired training seeds.</desc>
-  <rect width="880" height="359" rx="12" fill="white"/>
+  <desc id="desc">Mean exact match rate and sample standard deviation in percentage points across 8 matched seeds. Last write is a deterministic rule.</desc>
+  <rect width="880" height="443" rx="12" fill="white"/>
   <g font-family="Arial, sans-serif" font-size="17" fill="#182c46">
     <text x="24" y="32" font-weight="bold" font-size="21">Four-bit exact match</text>
-    <text x="24" y="58" fill="#51677f" font-size="16">Mean ± 1 SD across 8 seeds · 900 training steps</text>
+    <text x="24" y="58" fill="#51677f" font-size="16">Mean ± 1 SD across 8 seeds</text>
+    <rect x="407" y="25" width="17" height="17" rx="3" fill="#a24c11"/>
+    <text x="433" y="40">Last write</text>
     <rect x="576" y="25" width="17" height="17" rx="3" fill="#2755a5"/>
     <text x="602" y="40">IRIS V1</text>
     <rect x="730" y="25" width="17" height="17" rx="3" fill="#007762"/>
     <text x="756" y="40">GRU</text>
-    <path d="M122.0 78V319" stroke="#d6dee8"/><text x="122.0" y="343" text-anchor="middle" fill="#51677f">0%</text>
-    <path d="M263.25 78V319" stroke="#d6dee8"/><text x="263.25" y="343" text-anchor="middle" fill="#51677f">25%</text>
-    <path d="M404.5 78V319" stroke="#d6dee8"/><text x="404.5" y="343" text-anchor="middle" fill="#51677f">50%</text>
-    <path d="M545.75 78V319" stroke="#d6dee8"/><text x="545.75" y="343" text-anchor="middle" fill="#51677f">75%</text>
-    <path d="M687.0 78V319" stroke="#d6dee8"/><text x="687.0" y="343" text-anchor="middle" fill="#51677f">100%</text>
-    <text x="20" y="117">Length 10</text>
-    <rect x="122" y="87" rx="3" width="560.707" height="22" fill="#2755a5"/>
-    <path d="M678.719 98H686.694 M678.719 91v14 M686.694 91v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M678.719 98H686.694 M678.719 91v14 M686.694 91v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="104" font-size="17">99.24% ± 0.71</text>
-    <rect x="122" y="115" rx="3" width="564.397" height="22" fill="#007762"/>
-    <path d="M685.582 126H687.211 M685.582 119v14 M687.211 119v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M685.582 126H687.211 M685.582 119v14 M687.211 119v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="132" font-size="17">99.89% ± 0.14</text>
-    <text x="20" y="201">Length 18</text>
-    <rect x="122" y="171" rx="3" width="517.704" height="22" fill="#2755a5"/>
-    <path d="M629.809 182H649.599 M629.809 175v14 M649.599 175v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M629.809 182H649.599 M629.809 175v14 M649.599 175v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="188" font-size="17">91.63% ± 1.75</text>
-    <rect x="122" y="199" rx="3" width="562.517" height="22" fill="#007762"/>
-    <path d="M681.481 210H687.554 M681.481 203v14 M687.554 203v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M681.481 210H687.554 M681.481 203v14 M687.554 203v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="216" font-size="17">99.56% ± 0.54</text>
-    <text x="20" y="285">Length 64</text>
-    <rect x="122" y="255" rx="3" width="221.651" height="22" fill="#2755a5"/>
-    <path d="M322.338 266H364.965 M322.338 259v14 M364.965 259v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M322.338 266H364.965 M322.338 259v14 M364.965 259v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="272" font-size="17">39.23% ± 3.77</text>
-    <rect x="122" y="283" rx="3" width="468.115" height="22" fill="#007762"/>
-    <path d="M557.763 294H622.466 M557.763 287v14 M622.466 287v14" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M557.763 294H622.466 M557.763 287v14 M622.466 287v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
-    <text x="714" y="300" font-size="17">82.85% ± 5.73</text>
+    <path d="M122.0 78V403" stroke="#d6dee8"/><text x="122.0" y="427" text-anchor="middle" fill="#51677f">0%</text>
+    <path d="M263.25 78V403" stroke="#d6dee8"/><text x="263.25" y="427" text-anchor="middle" fill="#51677f">25%</text>
+    <path d="M404.5 78V403" stroke="#d6dee8"/><text x="404.5" y="427" text-anchor="middle" fill="#51677f">50%</text>
+    <path d="M545.75 78V403" stroke="#d6dee8"/><text x="545.75" y="427" text-anchor="middle" fill="#51677f">75%</text>
+    <path d="M687.0 78V403" stroke="#d6dee8"/><text x="687.0" y="427" text-anchor="middle" fill="#51677f">100%</text>
+    <text x="20" y="132">Length 10</text>
+    <rect x="122" y="87" rx="3" width="301.053" height="22" fill="#a24c11"/>
+    <path d="M417.548 98H428.558 M417.548 91v14 M428.558 91v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M417.548 98H428.558 M417.548 91v14 M428.558 91v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="104" font-size="17">53.28% ± 0.97</text>
+    <rect x="122" y="115" rx="3" width="560.707" height="22" fill="#2755a5"/>
+    <path d="M678.719 126H686.694 M678.719 119v14 M686.694 119v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M678.719 126H686.694 M678.719 119v14 M686.694 119v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="132" font-size="17">99.24% ± 0.71</text>
+    <rect x="122" y="143" rx="3" width="564.397" height="22" fill="#007762"/>
+    <path d="M685.582 154H687.211 M685.582 147v14 M687.211 147v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M685.582 154H687.211 M685.582 147v14 M687.211 147v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="160" font-size="17">99.89% ± 0.14</text>
+    <text x="20" y="244">Length 18</text>
+    <rect x="122" y="199" rx="3" width="301.794" height="22" fill="#a24c11"/>
+    <path d="M418.433 210H429.155 M418.433 203v14 M429.155 203v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M418.433 210H429.155 M418.433 203v14 M429.155 203v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="216" font-size="17">53.41% ± 0.95</text>
+    <rect x="122" y="227" rx="3" width="517.704" height="22" fill="#2755a5"/>
+    <path d="M629.809 238H649.599 M629.809 231v14 M649.599 231v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M629.809 238H649.599 M629.809 231v14 M649.599 231v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="244" font-size="17">91.63% ± 1.75</text>
+    <rect x="122" y="255" rx="3" width="562.517" height="22" fill="#007762"/>
+    <path d="M681.481 266H687.554 M681.481 259v14 M687.554 259v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M681.481 266H687.554 M681.481 259v14 M687.554 259v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="272" font-size="17">99.56% ± 0.54</text>
+    <text x="20" y="356">Length 64</text>
+    <rect x="122" y="311" rx="3" width="302.225" height="22" fill="#a24c11"/>
+    <path d="M420.946 322H427.505 M420.946 315v14 M427.505 315v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M420.946 322H427.505 M420.946 315v14 M427.505 315v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="328" font-size="17">53.49% ± 0.58</text>
+    <rect x="122" y="339" rx="3" width="221.651" height="22" fill="#2755a5"/>
+    <path d="M322.338 350H364.965 M322.338 343v14 M364.965 343v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M322.338 350H364.965 M322.338 343v14 M364.965 343v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="356" font-size="17">39.23% ± 3.77</text>
+    <rect x="122" y="367" rx="3" width="468.115" height="22" fill="#007762"/>
+    <path d="M557.763 378H622.466 M557.763 371v14 M622.466 371v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M557.763 378H622.466 M557.763 371v14 M622.466 371v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="384" font-size="17">82.85% ± 5.73</text>
   </g>
 </svg>
