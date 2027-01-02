@@ -6,43 +6,22 @@ Biological IRIS draws on biological information processing and the wiring of the
 
 ## Problem
 
-The existing IRIS agent with a local model failed to complete five of 20 tasks. Each attempt took 42.20 seconds on average. Successive model calls included previous messages and tool output.
+We ran the same 20 tasks twice with GPT-OSS 20B in the existing IRIS agent on a Ryzen 7 9700X PC with an RTX 5070 Ti (16 GB) and 48 GB of RAM. Each run included one attempt per task.
 
-### Hardware and runtime
+| Existing IRIS | Full success | Success within 30 s | Mean time | Model calls |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-12-31 | 15/20 | 6/20 | 42.20 s | 135 |
+| 2027-01-02 | 12/20 | 12/20 | 13.69 s | 96 |
 
-| CPU | GPU | RAM | Runtime |
-| --- | --- | ---: | --- |
-| Ryzen 7 9700X | RTX 5070 Ti 16GB | ~48 GB | Ollama |
+In the second run, **token generation accounted for 81.7% of elapsed time**. Generating requests for tool search and descriptions alone took 68.46 seconds (25.0%). The cache served 81.5% of input tokens. Processing fresh input took 2.5% of the total time. The eight incomplete tasks accounted for 62% of generated tokens.
 
-### Model response times
+The agent sometimes left an empty file or failed to request approval after access was denied. Early failures count toward the mean. Runtime versions and task order differed between runs.
 
-| Model | Calls | Mean | Max |
-| --- | ---: | ---: | ---: |
-| GPT-OSS 20B | 49 | 33.77 s | 265.6 s |
-| Qwen 3.5 9B | 15 | 14.09 s | 22.8 s |
-| Gemma 4 12B | 13 | 11.18 s | 25.3 s |
-| Gemma 4 26B A4B QAT | 47 | 22.50 s | 207.8 s |
-| **Total** | **124** | **24.75 s** | **265.6 s** |
-
-Request lengths and inference settings varied across calls.
-
-### Task performance
-
-| IRIS with GPT-OSS 20B | Result |
-| --- | ---: |
-| Task success | 75% (15/20) |
-| Success within 30 seconds | 30% (6/20) |
-| Mean time per attempt | 42.20 s |
-| Mean calls per attempt | 6.75 |
-| Mean input tokens per attempt | 27,747 |
-
-In one task, eight attempts to update the task status failed after the file was written. The associated calls used 138,068 input tokens, or 24.88% of all input tokens across the 20 tasks.
-
-[Measurement details](docs/research-background.ko.md) · [Task results](reports/iris-light-tasks.csv)
+[Timing and failures](reports/wave19/README.ko.md) · [Earlier tasks and 124 model calls](docs/research-background.ko.md)
 
 ## Hypotheses
 
-We hypothesize that storing task targets and changes in the network and retrieving them on demand can preserve accuracy while reducing the amount of history processed.
+We will test whether a circuit can retain the task target and the last result, then select an action and target directly. This could reduce time spent generating repeated tool requests.
 
 | ID | Mechanism | Expected effect |
 | --- | --- | --- |
@@ -51,6 +30,7 @@ We hypothesize that storing task targets and changes in the network and retrievi
 | H3 | Separate writing, retention and selection | Better retention and recall |
 | H4 | Selective activation | Lower inference time and energy use |
 | H5 | Plasticity and continual learning | Learn corrections while retaining prior knowledge |
+| H6 | Action and target selection from task state | Fewer incorrect calls and less repeated generation |
 
 ## Related work
 
@@ -66,7 +46,7 @@ We hypothesize that storing task targets and changes in the network and retrievi
 
 ## Targets
 
-Our aim is to complete tasks such as writing documents and managing files faster and more accurately on a PC. After integration we will compare against IRIS with improved retries and context handling. [H6 requires all four targets](docs/evaluation.ko.md) on the same hardware and tasks.
+[H7 requires all four targets](docs/evaluation.ko.md) on the same PC and tasks. The baseline will be IRIS with optimized tool discovery, retries and caching.
 
 | Metric | Target change |
 | --- | ---: |
@@ -98,7 +78,7 @@ MK0 tests that rule in small circuits. MK1 will hold the rule fixed and compare 
 | [02 · Budget](experiments/02-budget/) | Unit count and state size across 629 trials | Complete |
 | [03 · Memory](experiments/03-memory/) | Retaining both values and selecting the requested one | Complete |
 | [04 · GRU](experiments/04-gru-control/) | Additional training and longer test sequences | Complete |
-| MK0.6 · Evaluation | Accuracy, runtime and memory | Planned |
+| MK0.6 · Evaluation | Memory and simulated action selection accuracy, runtime and memory | Planned |
 | MK0.7 · Neuron V2 | Effects of the update rule on retention and selection | Planned |
 | MK0.8 · Scaling | Learning and resource use as neuron count increases | Planned |
 
@@ -124,7 +104,7 @@ IRIS V1 (2,765 parameters) and GRU (2,796) trained on two passes over the same 4
 
 ![Exact match at lengths 10, 18 and 64. Last write scored 53.28%, 53.41%, 53.49%. IRIS V1 scored 99.24%, 91.63%, 39.23%. GRU scored 99.89%, 99.56%, 82.85%. Bars show one sample standard deviation across seeds.](reports/query-accuracy.svg)
 
-At length 64, **V1 scored 39.23%, last write 53.49%, and GRU 82.85%**. The rule always gets the newest register right. On queries for the older register, V1 scored 18.74% versus 6.69% for the rule. V1 output both register values correctly in 16.62% of cases, compared with 73.90% for GRU. We will vary delay and distractor count separately to investigate retention and selection errors.
+At length 64, **V1 scored 39.23%, last write 53.49%, and GRU 82.85%**. The rule always gets the newest register right. On queries for the older register, V1 scored 18.74% versus 6.69% for the rule. V1 output both register values correctly in 16.62% of cases, compared with 73.90% for GRU. Selecting the requested register externally from V1’s two outputs raised accuracy by 1.55 percentage points to 40.78%. We will test retention and readout separately.
 
 **V2 target** — At least **65%** exact match at length 64. This would close more than half the 43.62 percentage point gap between V1 and GRU.
 
@@ -143,6 +123,6 @@ Run `python -B verify.py` from the repository root to check the archived files a
 
 ## Status
 
-MK0.5.1 covers CPU reproduction and CUDA operation checks. MK0.6 will introduce a shared evaluation harness for accuracy, runtime and memory.
+MK0.5.1 covers CPU reproduction and CUDA operation checks. MK0.6 will introduce a shared evaluation harness for working memory, simulated action selection, runtime and memory.
 
 [Status](CURRENT_STATUS.md) · [Related work](docs/related-work.ko.md) · [References](docs/references.md) · [Citation](CITATION.cff)

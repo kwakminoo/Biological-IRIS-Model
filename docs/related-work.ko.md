@@ -27,7 +27,7 @@ MK1.1에서는 뉴런의 갱신식과 학습 절차를 고정하고 연결만 �
 
 [RecurrentGemma](https://arxiv.org/abs/2404.07839)는 고정 크기의 순환 상태와 지역 어텐션을 결합했습니다. [Griffin](https://arxiv.org/abs/2402.19427), [minGRU](https://arxiv.org/abs/2410.01201), [xLSTM 7B](https://arxiv.org/abs/2503.13427), [Mamba-3](https://arxiv.org/abs/2603.15569)도 상태 크기와 실제 실행 비용을 비교할 후보입니다.
 
-[The Complexity Trap](https://arxiv.org/abs/2508.21433)은 SWE-agent가 이전에 관찰한 내용 일부를 가려 비용을 줄였습니다. 일반 IRIS에서도 오래된 기록, 캐시, 재시도를 먼저 정리한 뒤 기억 모듈의 효과를 측정할 예정입니다. 전력 소모는 직접 측정합니다.
+[The Complexity Trap](https://arxiv.org/abs/2508.21433)은 SWE-agent가 이전에 관찰한 내용 일부를 가려 비용을 줄였습니다. [일반 IRIS의 재측정](../reports/wave19/README.ko.md)에서는 검색과 설명 조회를 요청하는 응답 생성에 68.46초가 걸렸습니다. 문맥을 줄이는 실험과 행동을 직접 선택하는 실험을 분리해 입력 처리 시간과 생성 시간을 각각 비교합니다. [H6](hypotheses.ko.md)은 이 관찰에서 출발한 설계 가설입니다.
 
 개인화 시험에는 [LongMemEval](https://arxiv.org/abs/2410.10813)의 세션 간 추론과 정정 반영, [τ-bench](https://arxiv.org/abs/2406.12045)의 최종 상태 검사와 반복 평가를 참고합니다. 사용자의 삭제 요청과 권한 철회도 포함할 예정입니다. 현재 공개한 수치는 자체 과제에서 얻었습니다.
 
