@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the repository and specify the commit and experiment used."
+title: "Biological IRIS Model"
+type: software
+authors:
+  - name: "kwakminoo"
+    website: "https://github.com/kwakminoo"
+repository-code: "https://github.com/kwakminoo/Biological-IRIS-Model"
+abstract: "Experiments on gated recurrent neurons, memory retention and selective recall for personal computing."
+keywords:
+  - working memory
+  - recurrent neural networks
+  - bio-inspired computing

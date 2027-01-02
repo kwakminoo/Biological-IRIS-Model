@@ -42,6 +42,10 @@
 
 [학습 코드](../../experiments/04-gru-control/review.py)는 초기화 시드에 학습용 20000과 길이 64 시험용 60000을 각각 더한다. [데이터 생성기](../../experiments/03-memory/gate.py)는 900000을 더해 NumPy를 초기화한다. 예시의 `dataset_seed`는 이 최종 시드다. 원본 실행 시점의 커밋은 확인할 수 없어 비워 두었다.
 
+## 후속 비교에 기록할 조건
+
+[평가 계획](../evaluation.ko.md)의 가설 ID와 비교군, 과제 버전, 사전 기준, 미측정 이유를 기존 `notes`에 적는다. `evaluation_metrics`에는 분자·분모와 단위가 드러나는 키로 값을 남긴다. 예를 들어 `full_success_count`, `total_tasks`, `elapsed_seconds`, `system_energy_joules`, `peak_vram_bytes`를 구분한다. 에너지를 측정하지 않았을 때는 0으로 대체하지 않는다. 이는 후속 기록 지침이며 현재 검증기의 필수 키는 유지한다.
+
 ## 새 결과 기록 절차
 
 1. 저장소 루트에서 예시를 `.tmp/run.json`으로 복사한 뒤 실제 조건과 결과로 바꾼다. 필요하면 `.tmp` 폴더를 만든다. ID는 영문자 또는 숫자로 시작하고 영문자, 숫자, 점, 밑줄, 하이픈만 쓴다. 끝에 점을 쓰지 않는다.
