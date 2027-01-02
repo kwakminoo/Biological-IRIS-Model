@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="273" viewBox="0 0 880 273" role="img" aria-labelledby="title desc">
+  <title id="title">Recurrent signal for one V1 unit</title>
+  <desc id="desc">Each target receives four channels per source, including itself. The routing permutation is fixed for each seed.</desc>
+  <rect width="880" height="273" rx="12" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#182c46">
+    <rect x="24" y="32" width="182" height="49" rx="9" fill="#edf3fe"/>
+    <text x="115" y="52" text-anchor="middle" font-weight="bold">Source 1</text>
+    <text x="115" y="71" text-anchor="middle" font-size="15">4 channels</text>
+    <path d="M206 57H238V102H291 M282 97L291 102L282 107" stroke="#51677f" fill="none" stroke-width="2"/>
+    <rect x="24" y="90" width="182" height="49" rx="9" fill="#edf3fe"/>
+    <text x="115" y="110" text-anchor="middle" font-weight="bold">Source 2</text>
+    <text x="115" y="129" text-anchor="middle" font-size="15">4 channels</text>
+    <path d="M206 115H238V122H291 M282 117L291 122L282 127" stroke="#51677f" fill="none" stroke-width="2"/>
+    <rect x="24" y="148" width="182" height="49" rx="9" fill="#edf3fe"/>
+    <text x="115" y="168" text-anchor="middle" font-weight="bold">Source 3</text>
+    <text x="115" y="187" text-anchor="middle" font-size="15">4 channels</text>
+    <path d="M206 173H238V142H291 M282 137L291 142L282 147" stroke="#51677f" fill="none" stroke-width="2"/>
+    <rect x="24" y="206" width="182" height="49" rx="9" fill="#edf3fe"/>
+    <text x="115" y="226" text-anchor="middle" font-weight="bold">Source 4</text>
+    <text x="115" y="245" text-anchor="middle" font-size="15">4 channels</text>
+    <path d="M206 231H238V162H291 M282 157L291 162L282 167" stroke="#51677f" fill="none" stroke-width="2"/>
+    <rect x="294" y="96" width="172" height="72" rx="9" fill="#edf3fe"/>
+    <text x="380" y="125" text-anchor="middle" font-weight="bold">Fixed routing</text>
+    <text x="380" y="150" text-anchor="middle" font-size="15">16 channels</text>
+    <rect x="526" y="96" width="139" height="72" rx="9" fill="#edf3fe"/>
+    <text x="595.5" y="125" text-anchor="middle" font-weight="bold">Mix + tanh</text>
+    <text x="595.5" y="150" text-anchor="middle" font-size="15">16 × 16</text>
+    <rect x="717" y="96" width="145" height="72" rx="9" fill="#e0f5ef"/>
+    <text x="789.5" y="125" text-anchor="middle" font-weight="bold">Signal</text>
+    <text x="789.5" y="150" text-anchor="middle" font-size="15">16 values</text>
+    <path d="M466 132H524 M516 127L524 132L516 137" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M665 132H715 M707 127L715 132L707 137" stroke="#51677f" fill="none" stroke-width="2"/>
+  </g>
+</svg>

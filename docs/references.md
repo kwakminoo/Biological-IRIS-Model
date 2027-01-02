@@ -1,36 +1,48 @@
-# 연구 참고문헌과 데이터 출처
+# 참고문헌
 
-[선행연구 분석](related-work.ko.md) · [연구 대화](conversation.ko.md) · [실험 인벤토리](experiments/inventory.md) · [일반 IRIS 자료의 범위](background.ko.md)
+[선행연구와 실험 설계](related-work.ko.md) · [연구 대화](conversation.ko.md) · [실험 자료](experiments/inventory.md) · [일반 IRIS 실행 기록](research-background.ko.md)
 
-논문·코드·데이터를 설계 참고용으로 구분해 기록한다. 실제 실험 01~04는 합성 입력을 사용했다. 외부 연구에 보고된 수치, 다른 프로젝트의 집계, 이 저장소의 측정값은 서로 구분한다.
+## 초파리 신경 연결망
 
-## 평가 설계에 추가한 자료
+- Dorkenwald et al. (2024). [Neuronal wiring diagram of an adult brain](https://www.nature.com/articles/s41586-024-07558-y)
+- Lin et al. (2024). [Network statistics of the whole-brain connectome of Drosophila](https://www.nature.com/articles/s41586-024-07968-y)
+- Lappalainen et al. (2024). [Connectome-constrained networks predict neural activity across the fly visual system](https://doi.org/10.1038/s41586-024-07939-3)
+- arXiv:2604.04033 (2026). [Topological Sensitivity in Connectome-Constrained Neural Networks](https://arxiv.org/abs/2604.04033)
+- arXiv:2610.10014 (2026). [A Drosophila Whole-Connectome Network Can Learn Human-Designed Cognitive Tasks](https://arxiv.org/abs/2610.10014)
+- arXiv:2612.27285 (2026). [A Drosophila connectome prior enables adaptable embodied control](https://arxiv.org/abs/2612.27285)
 
-- [Cho 외, EMNLP 2014 · GRU 원 논문](https://aclanthology.org/D14-1179/) — 실험 04의 대조군
-- [Lappalainen 외, Nature 2024 · 초파리 시각계](https://doi.org/10.1038/s41586-024-07939-3) · [배선 대조군의 민감도, 사전 논문](https://arxiv.org/abs/2604.04033)
-- [Zoology · 다중 질의 연관 회상](https://arxiv.org/abs/2312.04927) · [RecurrentGemma · 고정 크기 상태](https://arxiv.org/abs/2404.07839)
-- [LongMemEval · 장기 대화 기억](https://arxiv.org/abs/2410.10813) · [τ-bench · 작업 신뢰성](https://arxiv.org/abs/2406.12045) · [The Complexity Trap · 관찰 기록 관리](https://arxiv.org/abs/2508.21433)
+## 뉴런과 기억
 
-FlyWire 데이터와 외부 코드를 도입할 때는 릴리스·식별자·원저자·사용 조건·변환 내역을 기록한다. 아래 링크는 참조한 자료이며 이 저장소에 재배포한 데이터 목록과 구분한다.
+- Gidon et al. (2020). [Dendritic action potentials and computation in human layer 2/3 cortical neurons](https://pubmed.ncbi.nlm.nih.gov/31896716/)
+- Chavlis et al. (2025). [Dendrites endow artificial neural networks with accurate, robust and parameter-efficient learning](https://www.nature.com/articles/s41467-025-56297-9)
+- Chatham et al. (2014). [Corticostriatal output gating during selection from working memory](https://pubmed.ncbi.nlm.nih.gov/24559680/)
+- Kumaran et al. (2016). [What Learning Systems do Intelligent Agents Need? Complementary Learning Systems Theory Updated](https://pubmed.ncbi.nlm.nih.gov/27315762/)
+- Horner et al. (2015). [Evidence for holistic episodic recollection via hippocampal pattern completion](https://www.nature.com/articles/ncomms8462)
+- Graves et al. (2016). [Hybrid computing using a neural network with dynamic external memory](https://www.nature.com/articles/nature20101)
+- Henaff et al. (2017). [Tracking the World State with Recurrent Entity Networks](https://arxiv.org/abs/1612.03969)
+- Ba et al. (2016). [Using Fast Weights to Attend to the Recent Past](https://arxiv.org/abs/1610.06258)
 
-## 초파리의 신경 회로
+## 순환 구조와 언어 모델
 
-- [성체 초파리 뇌의 연결 지도](https://www.nature.com/articles/s41586-024-07558-y)
-- [초파리 뇌의 네트워크 통계와 구조](https://www.nature.com/articles/s41586-024-07968-y)
-- [FlyWire 공개 데이터](https://zenodo.org/records/10676866)
-- [flyvis](https://github.com/TuragaLab/flyvis) · [FlyControl](https://github.com/THU-NeuroML/FlyControl)
-- [커넥톰 기반 계산에 관한 논의 자료](https://arxiv.org/abs/2610.10014) · [운동 제어 연구](https://arxiv.org/abs/2612.27285)
+- Cho et al. (2014). [Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation](https://aclanthology.org/D14-1179/)
+- arXiv:2312.04927 (2023). [Zoology: Measuring and Improving Recall in Efficient Language Models](https://arxiv.org/abs/2312.04927)
+- arXiv:2404.07839 (2024). [RecurrentGemma: Moving Past Transformers for Efficient Open Language Models](https://arxiv.org/abs/2404.07839)
+- arXiv:2402.19427 (2024). [Griffin: Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models](https://arxiv.org/abs/2402.19427)
+- arXiv:2410.01201 (2024). [Were RNNs All We Needed?](https://arxiv.org/abs/2410.01201)
+- arXiv:2503.13427 (2025). [xLSTM 7B: A Recurrent LLM for Fast and Efficient Inference](https://arxiv.org/abs/2503.13427)
+- arXiv:2603.15569 (2026). [Mamba-3: Improved Sequence Modeling using State Space Principles](https://arxiv.org/abs/2603.15569)
+- Fedorenko et al. (2024). [The language network as a natural kind within the broader landscape of the human brain](https://pubmed.ncbi.nlm.nih.gov/38609551/)
 
-## 언어, 학습, 뉴런
+## 학습과 에이전트 평가
 
-- [언어와 사고의 관계](https://pubmed.ncbi.nlm.nih.gov/38609551/)
-- [증류와 강화학습](https://arxiv.org/abs/2501.12948) · [학습 데이터 구성](https://arxiv.org/abs/2406.18518)
-- [Mamba-3](https://arxiv.org/abs/2603.15569) · [xLSTM](https://arxiv.org/abs/2503.13427) · [Hawk와 Griffin](https://arxiv.org/abs/2402.19427) · [minGRU](https://arxiv.org/abs/2410.01201)
-- [수상돌기의 계산](https://pubmed.ncbi.nlm.nih.gov/31896716/) · [뉴런 모델 연구](https://www.nature.com/articles/s41467-025-56297-9)
+- arXiv:2501.12948 (2025). [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948)
+- arXiv:2406.18518 (2024). [APIGen: Automated Pipeline for Generating Verifiable and Diverse Function-Calling Datasets](https://arxiv.org/abs/2406.18518)
+- arXiv:2410.10813 (2024). [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813)
+- arXiv:2406.12045 (2024). [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
+- arXiv:2508.21433 (2025). [The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management](https://arxiv.org/abs/2508.21433)
 
-## 기억과 회상
+## 데이터와 코드
 
-- [작업기억 연구](https://pubmed.ncbi.nlm.nih.gov/24559680/) · [기억 이론](https://pubmed.ncbi.nlm.nih.gov/27315762/)
-- [사건 요소와 연합 회상](https://www.nature.com/articles/ncomms8462)
-- [외부 기억을 읽고 쓰는 신경망](https://www.nature.com/articles/nature20101) · [EntNet · 개체별 상태 갱신](https://arxiv.org/abs/1612.03969)
-- [Ba 외, 2016 · Fast Weights](https://arxiv.org/abs/1610.06258)
+- [FlyWire 연결 데이터](https://zenodo.org/records/10676866) · [flyvis](https://github.com/TuragaLab/flyvis) · [FlyControl](https://github.com/THU-NeuroML/FlyControl)
+
+실험 01~04에서는 합성 입력을 사용했습니다. 실제 연결 데이터를 도입할 때는 배포 버전, 식별자, 원저자, 사용 조건과 변환 과정을 기록할 예정입니다.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="298" viewBox="0 0 880 298" role="img" aria-labelledby="title desc">
+  <title id="title">IRIS V1 · one time step</title>
+  <desc id="desc">Projected input feeds the gate and candidate. Signals from four units feed the candidate. The gate interpolates between the previous state and the candidate.</desc>
+  <rect width="880" height="298" rx="12" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#182c46">
+    <rect x="22" y="24" width="175" height="72" rx="9" fill="#edf3fe"/>
+    <text x="109.5" y="53" text-anchor="middle" font-weight="bold">Input</text>
+    <text x="109.5" y="78" text-anchor="middle" font-size="15">11 features</text>
+    <rect x="248" y="24" width="180" height="72" rx="9" fill="#edf3fe"/>
+    <text x="338" y="53" text-anchor="middle" font-weight="bold">Projection</text>
+    <text x="338" y="78" text-anchor="middle" font-size="15">11 → 64</text>
+    <rect x="22" y="151" width="175" height="72" rx="9" fill="#edf3fe"/>
+    <text x="109.5" y="180" text-anchor="middle" font-weight="bold">Previous state</text>
+    <text x="109.5" y="205" text-anchor="middle" font-size="15">4 units × 16</text>
+    <rect x="248" y="151" width="180" height="72" rx="9" fill="#edf3fe"/>
+    <text x="338" y="180" text-anchor="middle" font-weight="bold">Routing</text>
+    <text x="338" y="205" text-anchor="middle" font-size="15">4 sources per unit</text>
+    <rect x="482" y="151" width="166" height="72" rx="9" fill="#edf3fe"/>
+    <text x="565" y="180" text-anchor="middle" font-weight="bold">Candidate</text>
+    <text x="565" y="205" text-anchor="middle" font-size="15">tanh(input + signal)</text>
+    <rect x="482" y="24" width="166" height="72" rx="9" fill="#e0f5ef"/>
+    <text x="565" y="53" text-anchor="middle" font-weight="bold">Update gate</text>
+    <text x="565" y="78" text-anchor="middle" font-size="15">sigmoid(bias + input)</text>
+    <rect x="699" y="87" width="158" height="72" rx="9" fill="#e0f5ef"/>
+    <text x="778" y="116" text-anchor="middle" font-weight="bold">Next state</text>
+    <text x="778" y="141" text-anchor="middle" font-size="15">interpolation</text>
+    <path d="M197 60H246 M238 55L246 60L238 65" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M428 60H480 M472 55L480 60L472 65" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M455 60V132H533V149 M528 141L533 149L538 141" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M197 187H246 M238 182L246 187L238 192" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M428 187H480 M472 182L480 187L472 192" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M648 60H780V85 M775 77L780 85L785 77" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M648 187H675V123H697 M689 118L697 123L689 128" stroke="#51677f" fill="none" stroke-width="2"/>
+    <path d="M109 223V252H780V161 M775 169L780 161L785 169" stroke="#51677f" fill="none" stroke-width="2"/>
+    <text x="440" y="279" font-size="15" text-anchor="middle" fill="#51677f">The gate mixes the previous state with the candidate, channel by channel.</text>
+  </g>
+</svg>

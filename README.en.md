@@ -1,50 +1,67 @@
-# Biological IRIS Model
+# Biological IRIS
 
-[한국어](README.md) · [Current status](CURRENT_STATUS.md) · [Results](reports/reproducibility.md) · [Roadmap](ROADMAP.md) · [References](docs/references.md)
+We study how a neural network can retain and update information on a personal computer. Our long-term goal is a local assistant that learns from user feedback.
 
-**Can an AI running on a personal computer learn from its user and complete everyday tasks with less time and energy?** We study how neuron dynamics, connectivity and memory selection affect this trade-off.
+[한국어](README.md) · [Architecture](docs/architecture.ko.md) · [Experiments](docs/experiments/inventory.md) · [Roadmap](ROADMAP.md)
 
-**MK0.5.1 · 2027-01-02.** We have tested small recurrent circuits on synthetic tasks. The next milestone is a shared evaluation system (MK0.6). FlyWire wiring, continual personalization, natural language and desktop integration remain planned. This repository does not ship a trained assistant.
+## Background
 
-## From desktop work to a memory test
+While developing the IRIS desktop agent, we saw it repeatedly process the same history after writing a file because it failed to report completion. In a [20-task pilot](docs/research-background.ko.md) on an RTX 5070 Ti (16GB), the agent running GPT-OSS 20B completed 15 tasks and averaged 42.2 seconds per attempt.
 
-A user edits document A and opens B. Later they ask for the document they edited. Did the assistant forget A, or did it remember both documents and select B? We test these failure modes separately using two registers holding four bits each.
+Our first experiments isolate one part of that problem: how long a small recurrent network can retain two values and retrieve the one requested.
 
-The motivation comes from a separate local agent, Project-IRIS-Light. On a desktop with an RTX 5070 Ti (16GB), GPT-OSS 20B completed 6 of 10 tasks before stabilization and 7 of the same 10 afterwards. Total time rose from 296.38 to 462.02 seconds. One long task accounted for about 71% of the increase. Retrying a failed completion report could explain part of this cost. We therefore plan to compare with an agent whose retry logic and context management have already been improved.
+## IRIS Neuron V1
 
-[Observation methods and limits](docs/background.ko.md) · [Task aggregates](reports/iris-light-tasks.csv) · [Research questions](docs/problem-definition.ko.md)
+The working memory circuit has four units, each with a 16-dimensional state. An input-dependent gate controls how much of each channel to update.
 
-## Circuit results
+![Input and recurrent paths in the V1 update](reports/iris-v1.svg)
 
-After 900 training steps on length-10 sequences (450 batches seen twice), exact match on a four-bit query averaged over eight paired seeds was as follows.
+Each unit receives signals from all four units, including itself. The experiment randomizes channel assignments. We have yet to test wiring derived from the fly connectome.
 
-![IRIS V1 and GRU query accuracy at lengths 10, 18 and 64](reports/query-accuracy.svg)
+[Implementation](experiments/03-memory/gate.py) · [Equations and routing](docs/architecture.ko.md)
 
-| Circuit | Length 10 | Length 18 | Length 64 |
-| --- | ---: | ---: | ---: |
-| IRIS V1 candidate | 99.24% | 91.63% | 39.23% |
-| GRU | 99.89% | 99.56% | 82.85% |
+## Working memory
 
-GRU led on all eight seeds at length 64. Both registers were correct in 16.62% of IRIS cases and 73.90% of GRU cases. Parameter counts were close (2,765 and 2,796), but compute and runtime were not matched. The interim V2 target of 65% at length 64 would close over half the gap and still trail GRU.
+Each sequence contains one or two writes to each of two registers, A and B, interleaved with distractors. The last input asks for the latest value of one register. All four bits must match.
 
-[Neuron comparison](experiments/01-neuron/) · [Budget controls](experiments/02-budget/) · [Memory diagnostics](experiments/03-memory/) · [GRU control](experiments/04-gru-control/) · [Per-seed data](experiments/04-gru-control/runs.csv)
+We trained IRIS V1 (2,765 parameters) and GRU (2,796 parameters) for 900 steps on sequences of length 10 and tested them at lengths 10, 18 and 64. The chart shows means and standard deviations across eight seeds.
 
-## Experimental plan
+![Exact match at lengths 10, 18 and 64. IRIS V1 scored 99.24%, 91.63%, 39.23%. GRU scored 99.89%, 99.56%, 82.85%.](reports/query-accuracy.svg)
 
-We will compare real fly wiring with random and degree-preserving rewired graphs, holding the neuron update rule fixed. The proposed model retains task state and chooses actions. The app checks permissions, executes actions and returns observations. We will test memory updates, user corrections and deletion across sessions.
+Both models exceeded 99% at length 10. At length 64, **IRIS V1 scored 39.23% and GRU scored 82.85%**. Both registers were correct in 16.62% and 73.90% of cases, respectively. We plan to vary the delay since the last write separately from the number of distractors.
 
-The **system target** is at least a 5 percentage point gain in full success, 20% lower mean task time and 20% less energy per successful task, with no increase in peak GPU or system memory. The comparator will be a freshly measured, optimized general IRIS agent. On the historical pilot of 20 tasks (15 full successes, 42.20 seconds on average), the first two thresholds would translate to 80% and 33.76 seconds. Energy was not measured. The longer-term design goals are 95% success, a 15-second mean, half the energy per success and at most 8GB VRAM on comparable work.
+| Experiment | Focus |
+| --- | --- |
+| [01 · Neurons](experiments/01-neuron/) | State width and signal channels in recall and XOR |
+| [02 · Budget](experiments/02-budget/) | Unit count versus state size across 629 trials |
+| [03 · Memory](experiments/03-memory/) | Retaining both values and selecting the requested one |
+| [04 · GRU](experiments/04-gru-control/) | Additional training and longer test sequences |
 
-[Related work](docs/related-work.ko.md) · [Hypotheses](docs/hypotheses.ko.md) · [Architecture](docs/architecture.ko.md) · [Evaluation protocol](docs/evaluation.ko.md)
+[Summary](experiments/04-gru-control/summary.csv) · [Per-seed results](experiments/04-gru-control/runs.csv) · [Reproduction report](reports/reproducibility.md)
 
-## Reproduction and citation
+## Targets
 
-Run `python -B verify.py` from the repository root to check the archives and derived statistics with the Python standard library. After [Windows setup](docs/environment/windows.md), run the following commands in the CPU environment.
+The interim V2 target is 65% exact match at length 64. This would close over half the gap between V1 and GRU.
+
+After app integration, we plan to compare against an optimized IRIS agent on the same PC. These are [evaluation targets](docs/evaluation.ko.md).
+
+| Metric | Target change |
+| --- | ---: |
+| Task success rate | At least +5 percentage points |
+| Mean task time | At least 20% lower |
+| Energy per successful task | At least 20% lower |
+| Peak VRAM and RAM | No increase in either |
+
+## Reproduction
+
+Run `python -B verify.py` from the repository root to check the archived files and statistics with the standard library. After [Windows setup](docs/environment/windows.md), retrain experiment 04 and compare all 144 rows with the original results.
 
 ```powershell
 .venv-cpu/Scripts/python.exe -B experiments/04-gru-control/replay.py
-.venv-cpu/Scripts/python.exe -B scripts/reproduce.py
-.venv-cpu/Scripts/python.exe -B -m pytest -q
 ```
 
-The reproduction script covers experiments 01 and 03 and one representative setting of 02. Run original scripts from copies to avoid overwriting archived results. See the [change log](CHANGELOG.md), [maintainer](https://github.com/kwakminoo), [contribution history](https://github.com/kwakminoo/Biological-IRIS-Model/graphs/contributors) and [citation metadata](CITATION.cff). Cite the exact commit and experiment. No repository-wide license has been specified.
+## Status
+
+MK0.5.1 covers CPU reproduction and CUDA operation checks. MK0.6 will introduce a shared evaluation harness for accuracy, runtime and memory.
+
+[Status](CURRENT_STATUS.md) · [Related work](docs/related-work.ko.md) · [References](docs/references.md) · [Citation](CITATION.cff)

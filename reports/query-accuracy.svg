@@ -1,38 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
-  <title id="title">Four-bit query exact match by input length</title>
-  <desc id="desc">Eight-seed means after 900 steps. At length 64, GRU reaches 82.85 percent and IRIS V1 reaches 39.23 percent.</desc>
-  <rect width="800" height="320" rx="14" fill="#f6f8fa"/>
-  <g font-family="Arial, sans-serif" fill="#192c46" font-size="16">
-    <text x="24" y="34" font-size="20" font-weight="bold">Query exact match</text>
-    <text x="24" y="58" fill="#46576e">900 steps · 8 seeds · trained at length 10</text>
-    <rect x="530" y="26" width="16" height="16" rx="3" fill="#2852a3"/>
-    <text x="554" y="40">IRIS V1</text>
-    <rect x="654" y="26" width="16" height="16" rx="3" fill="#007764"/>
-    <text x="678" y="40">GRU</text>
-    <path d="M122 78V282" stroke="#cbd5e1"/>
-    <text x="122" y="305" text-anchor="middle" fill="#46576e">0%</text>
-    <path d="M264.5 78V282" stroke="#cbd5e1"/>
-    <text x="264.5" y="305" text-anchor="middle" fill="#46576e">25%</text>
-    <path d="M407 78V282" stroke="#cbd5e1"/>
-    <text x="407" y="305" text-anchor="middle" fill="#46576e">50%</text>
-    <path d="M549.5 78V282" stroke="#cbd5e1"/>
-    <text x="549.5" y="305" text-anchor="middle" fill="#46576e">75%</text>
-    <path d="M692 78V282" stroke="#cbd5e1"/>
-    <text x="692" y="305" text-anchor="middle" fill="#46576e">100%</text>
-    <text x="24" y="112">Length 10</text>
-    <rect x="122" y="84" width="565.67" height="20" rx="3" fill="#2852a3"/>
-    <text x="697.67" y="100" font-weight="bold">99.24%</text>
-    <rect x="122" y="109" width="569.39" height="20" rx="3" fill="#007764"/>
-    <text x="701.39" y="125" font-weight="bold">99.89%</text>
-    <text x="24" y="184">Length 18</text>
-    <rect x="122" y="156" width="522.29" height="20" rx="3" fill="#2852a3"/>
-    <text x="654.29" y="172" font-weight="bold">91.63%</text>
-    <rect x="122" y="181" width="567.50" height="20" rx="3" fill="#007764"/>
-    <text x="699.50" y="197" font-weight="bold">99.56%</text>
-    <text x="24" y="256">Length 64</text>
-    <rect x="122" y="228" width="223.61" height="20" rx="3" fill="#2852a3"/>
-    <text x="355.61" y="244" font-weight="bold">39.23%</text>
-    <rect x="122" y="253" width="472.26" height="20" rx="3" fill="#007764"/>
-    <text x="604.26" y="269" font-weight="bold">82.85%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="359" viewBox="0 0 880 359" role="img" aria-labelledby="title desc">
+  <title id="title">Sequence length and exact match</title>
+  <desc id="desc">Mean exact match rate and sample standard deviation in percentage points across 8 paired training seeds.</desc>
+  <rect width="880" height="359" rx="12" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#182c46">
+    <text x="24" y="32" font-weight="bold" font-size="21">Four-bit exact match</text>
+    <text x="24" y="58" fill="#51677f" font-size="16">Mean ± 1 SD across 8 seeds · 900 training steps</text>
+    <rect x="576" y="25" width="17" height="17" rx="3" fill="#2755a5"/>
+    <text x="602" y="40">IRIS V1</text>
+    <rect x="730" y="25" width="17" height="17" rx="3" fill="#007762"/>
+    <text x="756" y="40">GRU</text>
+    <path d="M122.0 78V319" stroke="#d6dee8"/><text x="122.0" y="343" text-anchor="middle" fill="#51677f">0%</text>
+    <path d="M263.25 78V319" stroke="#d6dee8"/><text x="263.25" y="343" text-anchor="middle" fill="#51677f">25%</text>
+    <path d="M404.5 78V319" stroke="#d6dee8"/><text x="404.5" y="343" text-anchor="middle" fill="#51677f">50%</text>
+    <path d="M545.75 78V319" stroke="#d6dee8"/><text x="545.75" y="343" text-anchor="middle" fill="#51677f">75%</text>
+    <path d="M687.0 78V319" stroke="#d6dee8"/><text x="687.0" y="343" text-anchor="middle" fill="#51677f">100%</text>
+    <text x="20" y="117">Length 10</text>
+    <rect x="122" y="87" rx="3" width="560.707" height="22" fill="#2755a5"/>
+    <path d="M678.719 98H686.694 M678.719 91v14 M686.694 91v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M678.719 98H686.694 M678.719 91v14 M686.694 91v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="104" font-size="17">99.24% ± 0.71</text>
+    <rect x="122" y="115" rx="3" width="564.397" height="22" fill="#007762"/>
+    <path d="M685.582 126H687.211 M685.582 119v14 M687.211 119v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M685.582 126H687.211 M685.582 119v14 M687.211 119v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="132" font-size="17">99.89% ± 0.14</text>
+    <text x="20" y="201">Length 18</text>
+    <rect x="122" y="171" rx="3" width="517.704" height="22" fill="#2755a5"/>
+    <path d="M629.809 182H649.599 M629.809 175v14 M649.599 175v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M629.809 182H649.599 M629.809 175v14 M649.599 175v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="188" font-size="17">91.63% ± 1.75</text>
+    <rect x="122" y="199" rx="3" width="562.517" height="22" fill="#007762"/>
+    <path d="M681.481 210H687.554 M681.481 203v14 M687.554 203v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M681.481 210H687.554 M681.481 203v14 M687.554 203v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="216" font-size="17">99.56% ± 0.54</text>
+    <text x="20" y="285">Length 64</text>
+    <rect x="122" y="255" rx="3" width="221.651" height="22" fill="#2755a5"/>
+    <path d="M322.338 266H364.965 M322.338 259v14 M364.965 259v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M322.338 266H364.965 M322.338 259v14 M364.965 259v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="272" font-size="17">39.23% ± 3.77</text>
+    <rect x="122" y="283" rx="3" width="468.115" height="22" fill="#007762"/>
+    <path d="M557.763 294H622.466 M557.763 287v14 M622.466 287v14" fill="none" stroke="#fff" stroke-width="4"/>
+    <path d="M557.763 294H622.466 M557.763 287v14 M622.466 287v14" fill="none" stroke="#15253d" stroke-width="1.8"/>
+    <text x="714" y="300" font-size="17">82.85% ± 5.73</text>
   </g>
 </svg>
